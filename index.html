@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ankita Verma – Senior Project Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f172a;
+    --accent: #1d4ed8;
+    --accent-light: #eff6ff;
+    --soft: #64748b;
+    --rule: #bfdbfe;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --tag-bg: #e0e7ff;
+    --tag-fg: #3730a3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--card);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    animation: rise 0.6s ease both;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--ink);
+    padding: 44px 48px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(29,78,216,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 60px;
+    width: 160px; height: 160px;
+    background: radial-gradient(circle, rgba(29,78,216,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 44px;
+    color: #fff;
+    letter-spacing: -0.5px;
+    line-height: 1;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .tagline {
+    color: #93c5fd;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    position: relative;
+  }
+  .contact-item {
+    color: #cbd5e1;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .contact-item svg { opacity: 0.6; flex-shrink: 0; }
+
+  /* ── BODY ── */
+  .body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .main-col { padding: 36px 48px 40px; border-right: 1px solid #f1f5f9; }
+  .side-col  { padding: 36px 32px 40px; background: #fafbff; }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 32px; }
+  .section-title {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* ── SUMMARY ── */
+  .summary {
+    font-size: 13.5px;
+    color: #334155;
+    line-height: 1.75;
+    text-align: justify;
+  }
+
+  /* ── EXPERIENCE ── */
+  .job { margin-bottom: 22px; }
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 2px;
+  }
+  .job-title { font-weight: 600; font-size: 14px; color: var(--ink); }
+  .job-date  { font-size: 11.5px; color: var(--soft); white-space: nowrap; font-style: italic; }
+  .job-company { color: var(--accent); font-size: 12.5px; margin-bottom: 7px; font-weight: 500; }
+  .job-bullets { list-style: none; }
+  .job-bullets li {
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.65;
+    padding-left: 14px;
+    position: relative;
+    margin-bottom: 4px;
+  }
+  .job-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 10px;
+    top: 3px;
+  }
+
+  /* ── SKILLS (side) ── */
+  .skill-group { margin-bottom: 16px; }
+  .skill-group-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 7px;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .tag.soft {
+    background: #f0fdf4;
+    color: #166534;
+  }
+  .tag.tech {
+    background: #fff7ed;
+    color: #9a3412;
+  }
+
+  /* ── EDUCATION (side) ── */
+  .edu-item { margin-bottom: 14px; }
+  .edu-degree { font-weight: 600; font-size: 13px; color: var(--ink); margin-bottom: 1px; }
+  .edu-school { color: var(--accent); font-size: 12px; margin-bottom: 1px; }
+  .edu-meta   { font-size: 11.5px; color: var(--soft); }
+
+  /* ── ACHIEVEMENTS (side) ── */
+  .achievement {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 11px;
+    align-items: flex-start;
+  }
+  .achievement-icon {
+    width: 24px; height: 24px;
+    background: var(--accent);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .achievement-text { font-size: 12.5px; color: #334155; line-height: 1.6; }
+  .achievement-text strong { color: var(--ink); font-weight: 600; }
+
+  /* ── ADDITIONAL INFO ── */
+  .info-row { font-size: 12.5px; color: #334155; margin-bottom: 5px; }
+  .info-row strong { color: var(--ink); font-weight: 600; }
+
+  /* ── PRINT ── */
+  @media print {
+    body { padding: 0; background: white; }
+    .page { box-shadow: none; max-width: 100%; }
+    .body { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 680px) {
+    .body { grid-template-columns: 1fr; }
+    .main-col { padding: 28px 24px; border-right: none; border-bottom: 1px solid #f1f5f9; }
+    .side-col  { padding: 28px 24px; }
+    .header { padding: 32px 24px 28px; }
+    .name { font-size: 34px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="name">Ankita Verma</div>
+    <div class="tagline">Senior Project Manager &nbsp;·&nbsp; Business Development Leader</div>
+    <div class="contact-row">
+      <span class="contact-item">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.1 1.23 2 2 0 012.11 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+        +91 8595546559
+      </span>
+      <span class="contact-item">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Ludhiana, Punjab, India
+      </span>
+      <span class="contact-item">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        ankitaflp0064@gmail.com
+      </span>
+      <span class="contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        linkedin.com/in/ankita-verma-79203b248
+      </span>
+    </div>
+  </header>
+
+  <!-- BODY: 2 COLUMN LAYOUT -->
+  <div class="body">
+
+    <!-- MAIN COLUMN -->
+    <div class="main-col">
+
+      <!-- SUMMARY -->
+      <div class="section">
+        <div class="section-title">Professional Summary</div>
+        <p class="summary">Results-driven Senior Project Manager with 3+ years of progressive experience leading end-to-end IT and software development projects, driving digital transformation, and delivering measurable business outcomes. Proven track record managing cross-functional teams, coordinating with enterprise clients, and executing data-driven strategies that accelerate revenue growth. Adept at agile project management, stakeholder communication, and risk mitigation. Passionate about leveraging technology and business intelligence to help organizations achieve sustainable, scalable growth.</p>
+      </div>
+
+      <!-- EXPERIENCE -->
+      <div class="section">
+        <div class="section-title">Professional Experience</div>
+
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">Senior Project Manager</div>
+            <div class="job-date">Jan 2023 – Present · 3+ Yrs</div>
+          </div>
+          <div class="job-company">Patterwal DevOps Engineers Pvt. Ltd. · Full-time · On-site</div>
+          <ul class="job-bullets">
+            <li>Spearheaded end-to-end delivery of 20+ IT, software and digital marketing projects, achieving <strong>95% on-time completion rate</strong>.</li>
+            <li>Defined project scope, KPIs, and success metrics; reduced project overruns by <strong>30%</strong> through proactive governance frameworks.</li>
+            <li>Managed WordPress website development projects, coordinating between clients and technical teams to ensure seamless delivery.</li>
+            <li>Implemented risk management protocols, reducing escalations by <strong>40%</strong> and maintaining high client satisfaction scores.</li>
+            <li>Drove digital marketing strategies (SEO, social media, content) contributing to <strong>25% increase in client online visibility</strong>.</li>
+            <li>Championed Agile and hybrid methodologies, improving team productivity by <strong>20% YoY</strong>.</li>
+            <li>Orchestrated executive-level stakeholder communications, sprint reviews, and cross-functional team coordination.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">Business Development Manager</div>
+            <div class="job-date">Jan 2020 – Dec 2022 · 3 Yrs</div>
+          </div>
+          <div class="job-company">Glamyo Healthcare (Glamyo Health) · Full-time</div>
+          <ul class="job-bullets">
+            <li>Identified and onboarded hospitals, clinics, and medical practitioners; <strong>grew partner network by 45%</strong> across multiple cities.</li>
+            <li>Generated qualified leads and converted patients for elective surgeries; consistently <strong>exceeded monthly revenue targets by 20–30%</strong>.</li>
+            <li>Conducted market research to uncover growth opportunities in gynecological and cosmetic surgical services.</li>
+            <li>Developed data-driven business development strategies, achieving sustained revenue growth and market share expansion.</li>
+            <li>Prepared proposals and participated in institutional tenders, securing new contracts for healthcare projects.</li>
+            <li>Organized community workshops and awareness events to enhance brand visibility and service adoption.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SIDE COLUMN -->
+    <div class="side-col">
+
+      <!-- SKILLS -->
+      <div class="section">
+        <div class="section-title">Core Competencies</div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Project Management</div>
+          <div class="skill-tags">
+            <span class="tag">Project Lifecycle</span>
+            <span class="tag">Agile / Scrum</span>
+            <span class="tag">Risk Management</span>
+            <span class="tag">Budget Control</span>
+            <span class="tag">KPI Tracking</span>
+            <span class="tag">Stakeholder Mgmt</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Business & Marketing</div>
+          <div class="skill-tags">
+            <span class="tag tech">Business Development</span>
+            <span class="tag tech">Digital Marketing</span>
+            <span class="tag tech">SEO Strategy</span>
+            <span class="tag tech">Client Relations</span>
+            <span class="tag tech">Market Research</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Tools & Technology</div>
+          <div class="skill-tags">
+            <span class="tag soft">WordPress</span>
+            <span class="tag soft">Canva</span>
+            <span class="tag soft">Google Analytics</span>
+            <span class="tag soft">MS Office Suite</span>
+            <span class="tag soft">CRM Systems</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Leadership</div>
+          <div class="skill-tags">
+            <span class="tag">Team Leadership</span>
+            <span class="tag">Strategic Thinking</span>
+            <span class="tag">Problem-Solving</span>
+            <span class="tag">Communication</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="section">
+        <div class="section-title">Education</div>
+        <div class="edu-item">
+          <div class="edu-degree">Bachelor of Business Administration</div>
+          <div class="edu-school">Chandigarh University</div>
+          <div class="edu-meta">2022 – 2025 &nbsp;·&nbsp; CGPA: 8.0 / 10</div>
+          <div class="edu-meta">Business, Management, Marketing & Digital Strategy</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">Intermediate – Commerce (Class XII)</div>
+          <div class="edu-school">Joseph School</div>
+          <div class="edu-meta">2018 – 2019 &nbsp;·&nbsp; 89%</div>
+        </div>
+      </div>
+
+      <!-- KEY ACHIEVEMENTS -->
+      <div class="section">
+        <div class="section-title">Key Achievements</div>
+        <div class="achievement">
+          <div class="achievement-icon">
+            <svg width="13" height="13" fill="white" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div class="achievement-text"><strong>95% on-time delivery</strong> rate across 20+ IT projects at Patterwal DevOps.</div>
+        </div>
+        <div class="achievement">
+          <div class="achievement-icon">
+            <svg width="13" height="13" fill="white" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <div class="achievement-text"><strong>45% partner network growth</strong> at Glamyo Health through strategic BD.</div>
+        </div>
+        <div class="achievement">
+          <div class="achievement-icon">
+            <svg width="13" height="13" fill="white" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="achievement-text"><strong>40% fewer escalations</strong> through structured risk management frameworks.</div>
+        </div>
+        <div class="achievement">
+          <div class="achievement-icon">
+            <svg width="13" height="13" fill="white" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <div class="achievement-text">Exceeded revenue targets by <strong>20–30% consistently</strong> quarter-on-quarter.</div>
+        </div>
+      </div>
+
+      <!-- ADDITIONAL -->
+      <div class="section">
+        <div class="section-title">Additional Information</div>
+        <div class="info-row"><strong>Languages:</strong> Hindi (Native), English (Professional), Punjabi (Native)</div>
+        <div class="info-row"><strong>Availability:</strong> Immediate Join</div>
+        <div class="info-row"><strong>Willing to Relocate:</strong> Yes – Open to opportunities pan-India</div>
+        <div class="info-row"><strong>Work Type:</strong> Full-time · On-site / Hybrid</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
